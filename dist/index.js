@@ -516,7 +516,10 @@ class Drawer {
   }
   _updateTips() {
     if (!this._painter) return;
-    if (this._disableTooltips) return;
+    if (this._disableTooltips) {
+      this.mouseTooltip.enabled = false;
+      return;
+    }
     if (this._status === "INIT" || this._status === "DESTROY") {
       this.mouseTooltip.enabled = false;
       return;
